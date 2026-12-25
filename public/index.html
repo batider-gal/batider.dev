@@ -1,17 +1,186 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal website of Bat-Ider Galbaatar.">
+
+    <meta name="description"
+          content="Bat-Ider Galbaatar — Software Engineering student, developer, and technology enthusiast.">
+
     <title>Bat-Ider Galbaatar</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js"></script>
+    <link rel="icon" type="image/webp" href="assets/profile.webp">
+    <link rel="canonical" href="https://batider.dev/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bat-Ider Galbaatar">
+    <meta property="og:description" content="Software Engineering student and developer based in Virginia, USA.">
+    <meta property="og:url" content="https://batider.dev/">
+    <meta property="og:image" content="https://batider.dev/assets/profile.webp">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Bat-Ider Galbaatar">
+    <meta name="twitter:description" content="Software Engineering student and developer.">
+    <meta name="twitter:image" content="https://batider.dev/assets/profile.webp">
 </head>
+
 <body>
-    <main>
-        <h1>Bat-Ider Galbaatar</h1>
-        <p>Software Engineering Student</p>
-        <p class="status">Website coming soon.</p>
-    </main>
+    <div class="container">
+
+        <header class="header">
+            <a href="#home" class="brand">batider.</a>
+
+            <nav aria-label="Main navigation">
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <button class="theme-toggle" id="theme-toggle"
+                        type="button" hidden>
+                    Theme
+                </button>
+            </nav>
+        </header>
+
+        <main id="home">
+
+            <section class="intro" aria-labelledby="intro-title">
+
+                <div class="portrait" aria-hidden="true">
+                    BG
+                </div>
+
+                <h1 id="intro-title">Bat-Ider Galbaatar</h1>
+
+                <p class="subtitle">
+                    Software Engineering Student
+                </p>
+
+                <p>
+                    Hey, I'm Bat-Ider. I'm a third-year software engineering
+                    student at Bay Atlantic University, based in Virginia.
+                </p>
+
+                <p>
+                    I'm interested in backend development, building reliable
+                    software, and solving real-world problems through technology.
+                </p>
+
+                <div class="social-links">
+                    <a href="https://github.com/batider-gal">
+                        GitHub ↗
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/batider-galbaatar/">
+                        LinkedIn ↗
+                    </a>
+
+                    <a href="assets/resume.pdf" download>
+                        Resume ↓
+                    </a>
+                </div>
+
+            </section>
+
+            <section id="projects" class="section">
+                <h2>Selected projects</h2>
+
+                <article class="project">
+                    <div>
+                        <h3>FinTrack</h3>
+
+                        <p>
+                            Full-stack personal finance application with
+                            secure authentication, budgeting, and spending analytics.
+                        </p>
+
+                        <span class="technology">
+                            Python · FastAPI · SQLAlchemy · SQLite
+                        </span>
+
+                        <div class="project-links">
+                            <a href="https://github.com/batider-gal/FinTrack">
+                                GitHub ↗
+                            </a>
+                            <a href="https://fintrack-zu51.onrender.com/">
+                                Live demo ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <span class="year">2026</span>
+                </article>
+
+                <article class="project">
+                    <div>
+                        <h3>HireReady</h3>
+
+                        <p>
+                            Career preparation platform featuring resume scoring,
+                            skill-gap analysis, and voice-enabled mock interviews.
+                        </p>
+
+                        <span class="technology">
+                            JavaScript · Web Speech API · HTML/CSS
+                        </span>
+
+                        <div class="project-links">
+                            <a href="https://github.com/batider-gal/Hire-Ready">
+                                GitHub ↗
+                            </a>
+                            <a href="https://batider-gal.github.io/Hire-Ready/">
+                                Live demo ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <span class="year">2026</span>
+                </article>
+
+                <article class="project">
+                    <div>
+                        <h3>CyberNode</h3>
+
+                        <p>
+                            Team-built university cyber lab management system
+                            supporting student check-ins and equipment management.
+                        </p>
+
+                        <span class="technology">
+                            Java · Git · Agile/Scrum
+                        </span>
+                    </div>
+
+                    <span class="year">2026</span>
+                </article>
+            </section>
+
+            <section id="about" class="section">
+
+                <h2>About me</h2>
+
+                <p>
+                    I'm pursuing a bachelor's degree in Software
+                    Engineering at Bay Atlantic University,
+                    with an expected graduation in 2028.
+                </p>
+
+                <p>
+                    My interests include backend development,
+                    data structures and algorithms, and
+                    software architecture.
+                </p>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <span>© 2026 Bat-Ider Galbaatar</span>
+            <a href="#home">Back to top ↑</a>
+        </footer>
+
+    </div>
 </body>
 </html>

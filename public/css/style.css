@@ -1,33 +1,319 @@
+
+/* Color themes */
+
+:root {
+    color-scheme: light;
+
+    --background: #fafafa;
+    --text: #171717;
+    --secondary: #525252;
+    --border: #e5e5e5;
+    --surface: #eeeeee;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+
+        --background: #101010;
+        --text: #ededed;
+        --secondary: #a3a3a3;
+        --border: #292929;
+        --surface: #202020;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #101010;
+    --text: #ededed;
+    --secondary: #a3a3a3;
+    --border: #292929;
+    --surface: #202020;
+}
+
+
+/* Global styles */
+
 * {
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #111111;
-    color: #eeeeee;
-    font-family: system-ui, sans-serif;
+html {
+    scroll-behavior: smooth;
 }
 
-main {
-    padding: 24px;
-    text-align: center;
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a, button {
+    transition: color 180ms ease,
+                background-color 180ms ease;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+
+/* Navigation */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px 0;
+}
+
+.brand {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.7px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+    color: var(--secondary);
+}
+
+nav a:hover {
+    color: var(--text);
+}
+
+.theme-toggle {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--secondary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+
+/* Introduction */
+
+.intro {
+    padding: 64px 0 28px;
+}
+
+.portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--secondary);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../assets/profile.webp") center / cover no-repeat;
 }
 
 h1 {
-    font-size: clamp(28px, 5vw, 40px);
-    font-weight: 600;
-    letter-spacing: -1px;
+    margin: 0;
+    font-size: clamp(30px, 6vw, 42px);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -1.7px;
+}
+
+.subtitle {
+    color: var(--secondary);
+    margin: 8px 0 28px;
+    font-size: 16px;
 }
 
 p {
-    color: #a3a3a3;
+    margin: 16px 0;
+    color: var(--secondary);
 }
 
-.status {
-    margin-top: 32px;
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 28px;
     font-size: 14px;
+}
+
+
+/* Sections */
+
+.section {
+    padding-top: 48px;
+    scroll-margin-top: 24px;
+}
+
+h2 {
+    margin: 0 0 24px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+}
+
+
+/* Projects */
+
+.project {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.project h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.project p {
+    margin: 4px 0;
+    font-size: 15px;
+}
+
+.technology,
+.year {
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+
+/* Footer */
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 64px;
+    padding: 24px 0 32px;
+    border-top: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 22px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        padding: 24px 0;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    .intro {
+        padding-top: 40px;
+    }
+
+    .section {
+        padding-top: 36px;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none;
+    }
+}
+/* Visual refinements */
+
+.intro {
+    padding-top: 40px;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 600;
+    letter-spacing: -1.2px;
+}
+
+.portrait {
+    width: 96px;
+    height: 96px;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.project-links a {
+    color: var(--text);
+}
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 23px;
+    line-height: 1;
 }
